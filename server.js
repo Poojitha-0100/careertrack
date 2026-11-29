@@ -1,7 +1,9 @@
+
 const express = require("express");
 const path = require("path");
 const dotenv = require("dotenv");
 const cookieParser = require("cookie-parser");
+const mongoose = require("mongoose");
 
 // Load environment variables
 dotenv.config();
@@ -18,16 +20,35 @@ app.use(cookieParser());
 // Serve frontend files
 app.use(express.static(path.join(__dirname, "public")));
 
-// Test API endpoint
+// Health check API endpoint
 app.get("/api/health", (req, res) => {
-    res.json({
+    const databaseConnected = mongoose.connection.readyState === 1;
+
+    res.status(databaseConnected ? 200 : 503).json({
         message: "CareerTrack server is running!",
-        status: "success"
+        status: databaseConnected ? "success" : "degraded",
+        database: databaseConnected ? "connected" : "disconnected"
     });
 });
 
-// Start the server
-app.listen(PORT, () => {
-    console.log(`CareerTrack server running on port ${PORT}`);
-    console.log(`http://localhost:${PORT}`);
-});
+// Connect to MongoDB and start the server
+async function startServer() {
+    try {
+        await mongoose.connect(process.env.MONGODB_URI, {
+            dbName: "careertrack"
+        });
+
+        console.log("MongoDB Atlas connected successfully!");
+
+        app.listen(PORT, () => {
+            console.log(`CareerTrack server running on port ${PORT}`);
+            console.log(`http://localhost:${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Database connection failed:", error.name);
+        process.exit(1);
+    }
+}
+
+startServer();
