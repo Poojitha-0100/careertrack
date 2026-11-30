@@ -4,6 +4,14 @@ CareerTrack is a full-stack web application designed to help students and job se
 
 Developed for CSDS 221 — Full Stack Web Development at Case Western Reserve University.
 
+## Live Application
+
+**Live Website:** [CareerTrack](https://careertrack-jtl9.onrender.com)
+
+**API Health Check:** [Server Status](https://careertrack-jtl9.onrender.com/api/health)
+
+CareerTrack is publicly accessible and does not require account registration.
+
 ## Features
 
 ### Dashboard
@@ -39,13 +47,14 @@ Developed for CSDS 221 — Full Stack Web Development at Case Western Reserve Un
 |--------------------|-------------------------|
 | Frontend           | HTML5, CSS3, JavaScript |
 | UI Framework       | Bootstrap 5             |
-| Icons              | Bootstrap Icons.        |
+| Icons              | Bootstrap Icons         |
 | Data Visualization | Chart.js                |
 | Backend            | Node.js, Express.js     |
 | Database           | MongoDB Atlas           |
 | Database Modeling  | Mongoose                |
 | Testing            | Node.js Test Runner     |
 | Version Control    | Git and GitHub          |
+| Cloud Hosting      | Render                  |
 
 ## Project Structure
 
@@ -74,6 +83,7 @@ CareerTrack/
 ├── package-lock.json
 ├── README.md
 └── server.js
+
 
 ## Local Installation
 
@@ -124,7 +134,18 @@ CareerTrack uses randomly generated workspace identifiers stored in HTTP-only co
 Workspaces are browser-based and do not require authentication. Clearing browser cookies may result in losing access to an existing workspace.
 
 ## Deployment
-CareerTrack is designed for cloud deployment as a single Express web service, with MongoDB Atlas providing persistent database storage.
+CareerTrack is deployed on Render as a single Express web service, with MongoDB Atlas providing persistent cloud database storage.
+
+- **Hosting Platform:** Render
+- **Deployment Region:** Ohio (US East)
+- **Production Database:** MongoDB Atlas
+- **Build Command:** `npm ci`
+- **Start Command:** `npm start`
+- **Health Check Path:** `/api/health`
+- **Automatic Deployment:** Enabled through GitHub
+- **Environment Variables:** `MONGODB_URI` and `NODE_ENV`
+
+The application uses Render's free hosting plan. The initial request may take longer if the service has been inactive. Production testing has verified application functionality, database persistence, responsive design, and workspace isolation.
 
 ## License
 
