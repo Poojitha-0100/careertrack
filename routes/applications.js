@@ -1,7 +1,8 @@
-
 const express = require("express");
 const mongoose = require("mongoose");
 const Application = require("../models/Application");
+const { calculateAnalytics } = require("../utils/analytics");
+const { calculateDeadlines } = require("../utils/deadlines");
 
 const router = express.Router();
 
@@ -65,6 +66,36 @@ router.get("/", async (req, res, next) => {
         }).sort({ createdAt: -1 });
 
         res.json(applications);
+    } catch (error) {
+        next(error);
+    }
+});
+
+// GET: Retrieve application analytics
+router.get("/analytics", async (req, res, next) => {
+    try {
+        const applications = await Application.find({
+            workspaceId: req.workspaceId
+        });
+
+        const analytics = calculateAnalytics(applications);
+
+        res.json(analytics);
+    } catch (error) {
+        next(error);
+    }
+});
+
+// GET: Retrieve deadlines and reminders
+router.get("/deadlines", async (req, res, next) => {
+    try {
+        const applications = await Application.find({
+            workspaceId: req.workspaceId
+        });
+
+        const reminders = calculateDeadlines(applications);
+
+        res.json(reminders);
     } catch (error) {
         next(error);
     }
