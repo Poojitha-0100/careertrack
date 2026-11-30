@@ -58,6 +58,7 @@ CareerTrack is publicly accessible and does not require account registration.
 
 ## Project Structure
 
+```text
 CareerTrack/
 ├── middleware/
 │   └── workspace.js
@@ -83,7 +84,7 @@ CareerTrack/
 ├── package-lock.json
 ├── README.md
 └── server.js
-
+```
 
 ## Local Installation
 
@@ -96,19 +97,27 @@ CareerTrack/
 1. Clone the repository and navigate to the project directory.
 
 2. Install dependencies:
-npm ci
+   ```bash
+   npm ci
+   ```
 
 3. Create a `.env` file using `.env.example` as a template:
-PORT=3000
-MONGODB_URI=your_mongodb_connection_string
+   ```env
+   PORT=3000
+   MONGODB_URI=your_mongodb_connection_string
+   ```
+   Ensure your current IP address is authorized in the MongoDB Atlas IP Access List.
 
 4. Start the application:
-npm start
+   ```bash
+   npm start
+   ```
 
 5. Open `http://localhost:3000` in your browser.
-
 For development with automatic server restarts, run:
+```bash
 npm run dev
+```
 
 ## API Endpoints
 
@@ -124,9 +133,14 @@ npm run dev
 | DELETE | `/api/applications/:id`       | Delete an application                  |
 
 ## Testing
-Run the automated tests using: npm test
+Run the automated tests using:
+```bash
+npm test
+```
 
 The project includes 21 automated tests covering analytics calculations, date handling, deadline detection, reminder prioritization, and automatic follow-up suggestions.
+
+All 21 automated tests passed successfully.
 
 ## Privacy and Security
 CareerTrack uses randomly generated workspace identifiers stored in HTTP-only cookies. Database operations are restricted to the current workspace. Database credentials are stored in environment variables and excluded from version control.
