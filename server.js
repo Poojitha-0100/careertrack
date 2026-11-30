@@ -4,6 +4,8 @@ const path = require("path");
 const dotenv = require("dotenv");
 const cookieParser = require("cookie-parser");
 const mongoose = require("mongoose");
+const workspaceMiddleware = require("./middleware/workspace");
+const applicationRoutes = require("./routes/applications");
 
 // Load environment variables
 dotenv.config();
@@ -28,6 +30,47 @@ app.get("/api/health", (req, res) => {
         message: "CareerTrack server is running!",
         status: databaseConnected ? "success" : "degraded",
         database: databaseConnected ? "connected" : "disconnected"
+    });
+});
+
+// Application API routes
+app.use(
+    "/api/applications",
+    workspaceMiddleware,
+    applicationRoutes
+);
+
+// Handle unknown API endpoints
+app.use("/api", (req, res) => {
+    res.status(404).json({
+        message: "API endpoint not found."
+    });
+});
+
+// Centralized error handling
+app.use((error, req, res, next) => {
+    if (error.name === "ValidationError") {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+
+    if (error.name === "CastError") {
+        return res.status(400).json({
+            message: "Invalid data provided."
+        });
+    }
+
+    if (error.status === 400) {
+        return res.status(400).json({
+            message: "Invalid request."
+        });
+    }
+
+    console.error("Server error:", error.name);
+
+    res.status(500).json({
+        message: "An unexpected server error occurred."
     });
 });
 
